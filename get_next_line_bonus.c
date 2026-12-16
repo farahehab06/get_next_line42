@@ -6,7 +6,7 @@
 /*   By: fabuassa <fabuassa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 17:54:10 by fabuassa          #+#    #+#             */
-/*   Updated: 2026/12/14 10:38:59 by fabuassa         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:24:13 by fabuassa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,27 +46,48 @@ if(!leftbytes)
 free(buffer);
 return(leftbytes);
 }
+ static char	*get_the_rest(char *leftbytes,char **line)
+{
+		size_t i;
+		size_t	j;
+		char *rest;
+
+	i = 0;
+	j = 0;
+	if(!leftbytes)
+		return(NULL);
+	while(leftbytes[i] != '\n' && leftbytes[i] != '\0')
+		i++;
+	if(leftbytes[i] == '\n')
+		i++;
+rest = NULL;
+	if (leftbytes[i] != '\0')
+	rest = malloc(ft_strlen(leftbytes) - i + 1);
+if(!rest && leftbytes[i] != '\0')
+	free_leftbytes(line);
+if(rest)
+	{
+		while(leftbytes[i] != '\0')
+			rest[j++] = leftbytes[i++];
+rest[j] = '\0';
+	}
+free(leftbytes);
+return(rest); 
+}
 char *get_next_line(int fd)
 {
 static char *leftbytes[1024];
 char  *line;
-int has_rest;
 
 if (fd < 0 || fd >= 1024)
     return (NULL);
-if (BUFFER_SIZE <= 0 || read(fd, NULL, 0) == -1)
+if (BUFFER_SIZE <= 0)
     return (free_leftbytes(&leftbytes[fd]));
 leftbytes[fd] = helper(fd, leftbytes[fd],BUFFER_SIZE);
  line = ft_getline(leftbytes[fd]);
  if(!line)
   return(free_leftbytes(&leftbytes[fd]));
- has_rest = (leftbytes[fd][ft_strlen(line)] != '\0');
-leftbytes[fd]= get_the_rest(leftbytes[fd]);
-if (has_rest && !leftbytes[fd])
-{
-    free(line);
-    return (NULL);
-}
+leftbytes[fd]= get_the_rest(leftbytes[fd],&line);
  return(line);
 }
 // int main(void)

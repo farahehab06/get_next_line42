@@ -6,7 +6,7 @@
 /*   By: fabuassa <fabuassa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:35:15 by fabuassa          #+#    #+#             */
-/*   Updated: 2026/12/12 18:43:08 by fabuassa         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:19:43 by fabuassa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ char	*ft_strjoin(char *leftbytes, char *buffer)
 
 	i = 0;
 	j = 0;
-	ptr = malloc(sizeof(char) * ((ft_strlen(leftbytes)+ft_strlen(buffer))+1));
+	ptr = malloc((ft_strlen(leftbytes)+ft_strlen(buffer))+1);
 	if (ptr == NULL)
 	{
 			free(leftbytes);
@@ -97,32 +97,6 @@ if(leftbytes[i] == '\n')
 	line[i++] ='\n';
 line[i] = '\0';
 return(line);
-}
-char	*get_the_rest(char *leftbytes)
-{
-		size_t i;
-		size_t	j;
-		char *rest;
-
-	i = 0;
-	j = 0;
-	if(!leftbytes)
-		return(NULL);
-	while(leftbytes[i] != '\n' && leftbytes[i] != '\0')
-		i++;
-	if(leftbytes[i] == '\n')
-		i++;
-rest = NULL;
-	if (leftbytes[i] != '\0')
-	rest = malloc(ft_strlen(leftbytes) - i + 1);
-	if(rest)
-	{
-		while(leftbytes[i] != '\0')
-			rest[j++] = leftbytes[i++];
-rest[j] = '\0';
-	}
-free(leftbytes);
-return(rest); 
 }
 
 	

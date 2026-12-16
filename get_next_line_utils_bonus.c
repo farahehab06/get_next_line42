@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*    get_next_line_utils_bonus.c                       :+:      :+:    :+:   */
+/*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fabuassa <fabuassa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 17:54:40 by fabuassa          #+#    #+#             */
-/*   Updated: 2026/12/12 18:08:21 by fabuassa         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:24:52 by fabuassa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,30 +99,4 @@ if(leftbytes[i] == '\n')
 	line[i++] ='\n';
 line[i] = '\0';
 return(line);
-}
-char	*get_the_rest(char *leftbytes)
-{
-		size_t i;
-		size_t	j;
-		char *rest;
-
-	i = 0;
-	j = 0;
-	if(!leftbytes)
-		return(NULL);
-	while(leftbytes[i] != '\n' && leftbytes[i] != '\0')
-		i++;
-	if(leftbytes[i] == '\n')
-		i++;
-rest = NULL;
-	if (leftbytes[i] != '\0')
-	rest = malloc(ft_strlen(leftbytes) - i + 1);
-	if(rest)
-	{
-		while(leftbytes[i] != '\0')
-			rest[j++] = leftbytes[i++];
-rest[j] = '\0';
-	}
-free(leftbytes);
-return(rest); 
 }

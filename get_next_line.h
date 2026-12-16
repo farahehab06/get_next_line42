@@ -6,7 +6,7 @@
 /*   By: fabuassa <fabuassa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 19:35:09 by fabuassa          #+#    #+#             */
-/*   Updated: 2026/12/11 23:50:30 by fabuassa         ###   ########.fr       */
+/*   Updated: 2026/12/17 00:18:20 by fabuassa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,4 @@ char	*ft_strjoin(char *leftbytes, char *buffer);
 size_t	ft_strlen(const char *s);
 char	*ft_strchr(const char *s, int c);
 char	*ft_getline(char *leftbytes);
-char	*get_the_rest(char *leftbytes);
 #endif 
